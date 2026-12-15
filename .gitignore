@@ -1,7 +1,7 @@
 HELP.md
 .gradle
 build/
-!gradle/wrapper/gradle-wrapper.jar
+!backend/gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 
@@ -40,8 +40,8 @@ out/
 .env
 .env.*
 !.env.example
-application-local.yaml
-application-prod.yaml
+application-local.yml
+application-prod.yml
 
 ### OS ###
 .DS_Store
