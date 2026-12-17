@@ -24,9 +24,16 @@ public class ProblemChoice {
     @Column(nullable = false, length = 20)
     private String choiceKey;
 
-    @Column(nullable = false)
-    private boolean isCorrect;
+    @Column(name = "is_correct", nullable = false)
+    private boolean correct;
 
     @Column(nullable = false)
     private boolean active;
+
+    public ProblemChoice(Problem problem, String choiceKey, boolean correct) {
+        this.problem = problem;
+        this.choiceKey = choiceKey;
+        this.correct = correct;
+        this.active = true;
+    }
 }

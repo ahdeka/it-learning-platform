@@ -2,6 +2,7 @@ package dev.ahdeka.itlearning.domain.problem.entity;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -49,4 +50,15 @@ public class Problem {
     @UpdateTimestamp
     @Column(nullable = false)
     private Instant updatedAt;
+
+    @Builder
+    public Problem(String slug, ProblemType type, ProblemCategory category, ProblemDifficulty difficulty,
+                   boolean caseSensitive) {
+        this.slug = slug;
+        this.type = type;
+        this.category = category;
+        this.difficulty = difficulty;
+        this.caseSensitive = caseSensitive;
+        this.active = true;
+    }
 }

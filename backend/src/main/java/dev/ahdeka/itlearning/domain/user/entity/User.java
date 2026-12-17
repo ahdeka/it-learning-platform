@@ -46,6 +46,13 @@ public class User {
     @Column
     private Instant withdrawnAt;
 
+    public User(String nickname, String avatarKey) {
+        this.nickname = nickname;
+        this.avatarKey = avatarKey;
+        this.role = UserRole.USER;
+        this.status = UserStatus.ACTIVE;
+    }
+
     // ========== 비즈니스 메서드 ==========
 
     public void withdraw(Instant now) {

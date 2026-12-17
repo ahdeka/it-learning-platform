@@ -38,10 +38,28 @@ public class Submission {
     @Column(length = 500)
     private String answerText;
 
-    @Column(nullable = false)
-    private boolean isCorrect;
+    @Column(name = "is_correct", nullable = false)
+    private boolean correct;
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
+
+    public static Submission ofChoice(User user, Problem problem, ProblemChoice choice, boolean correct) {
+        return new Submission(user, problem, choice, null, correct);
+    }
+
+    public static Submission ofText(User user, Problem problem, String answerText, boolean correct) {
+        return new Submission(user, problem, null, answerText, correct);
+    }
+
+    // ========== private 메서드 ==========
+
+    private Submission(User user, Problem problem, ProblemChoice choice, String answerText, boolean correct) {
+        this.user = user;
+        this.problem = problem;
+        this.choice = choice;
+        this.answerText = answerText;
+        this.correct = correct;
+    }
 }

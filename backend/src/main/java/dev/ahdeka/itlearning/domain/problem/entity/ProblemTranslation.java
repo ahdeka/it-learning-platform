@@ -2,12 +2,13 @@ package dev.ahdeka.itlearning.domain.problem.entity;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "problem_translations")
 public class ProblemTranslation {
 
@@ -28,4 +29,12 @@ public class ProblemTranslation {
     @Column(columnDefinition = "TEXT")
     private String explanation;
 
+    @Builder
+    public ProblemTranslation(Problem problem, String locale, String title, String body, String explanation) {
+        this.id = new ProblemTranslationId(problem.getId(), locale);
+        this.problem = problem;
+        this.title = title;
+        this.body = body;
+        this.explanation = explanation;
+    }
 }

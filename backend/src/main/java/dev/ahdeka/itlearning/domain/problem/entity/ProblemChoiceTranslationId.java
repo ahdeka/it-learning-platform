@@ -11,7 +11,7 @@ import java.io.Serializable;
 
 @Embeddable
 @Getter
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @EqualsAndHashCode
 public class ProblemChoiceTranslationId implements Serializable {
 

@@ -3,6 +3,7 @@ package dev.ahdeka.itlearning.domain.post.entity;
 import dev.ahdeka.itlearning.domain.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -45,4 +46,11 @@ public class Post {
 
     @Column
     private Instant deletedAt;
+
+    @Builder
+    public Post(User author, String title, String content) {
+        this.author = author;
+        this.title = title;
+        this.content = content;
+    }
 }

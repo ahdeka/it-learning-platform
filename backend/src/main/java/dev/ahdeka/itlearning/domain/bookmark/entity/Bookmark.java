@@ -12,7 +12,7 @@ import java.time.Instant;
 
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "bookmarks")
 public class Bookmark {
 
@@ -32,4 +32,10 @@ public class Bookmark {
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
+
+    public Bookmark(User user, Problem problem) {
+        this.id = new BookmarkId(user.getId(), problem.getId());
+        this.user = user;
+        this.problem = problem;
+    }
 }

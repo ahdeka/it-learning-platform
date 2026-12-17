@@ -30,8 +30,9 @@ public class Comment {
     @JoinColumn(name = "author_id", nullable = false)
     private User author;
 
-    @Column
-    private Long parentId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private Comment parent;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
@@ -42,4 +43,11 @@ public class Comment {
 
     @Column
     private Instant deletedAt;
+
+    public Comment(Post post, User author, Comment parent, String content) {
+        this.post = post;
+        this.author = author;
+        this.parent = parent;
+        this.content = content;
+    }
 }

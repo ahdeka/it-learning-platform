@@ -7,9 +7,9 @@ import lombok.NoArgsConstructor;
 
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "problem_answers")
-public class ProblemAnswers {
+public class ProblemAnswer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,4 +21,9 @@ public class ProblemAnswers {
 
     @Column(nullable = false, length = 200)
     private String answer;
+
+    public ProblemAnswer(Problem problem, String answer) {
+        this.problem = problem;
+        this.answer = answer;
+    }
 }

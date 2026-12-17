@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "problem_choice_translations")
 public class ProblemChoiceTranslation {
 
@@ -21,4 +21,10 @@ public class ProblemChoiceTranslation {
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
+
+    public ProblemChoiceTranslation(ProblemChoice choice, String locale, String content) {
+        this.id = new ProblemChoiceTranslationId(choice.getId(), locale);
+        this.choice = choice;
+        this.content = content;
+    }
 }

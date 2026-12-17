@@ -11,7 +11,7 @@ import java.time.Instant;
 
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PACKAGE)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "post_likes")
 public class PostLike {
 
@@ -32,4 +32,9 @@ public class PostLike {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
+    public PostLike(Post post, User user) {
+        this.id = new PostLikeId(post.getId(), user.getId());
+        this.post = post;
+        this.user = user;
+    }
 }

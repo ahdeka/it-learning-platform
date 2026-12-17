@@ -15,7 +15,7 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 @Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "user_identities")
-public class UserIdentities {
+public class UserIdentity {
 
     @Id
     @GeneratedValue(strategy = IDENTITY)
@@ -35,4 +35,10 @@ public class UserIdentities {
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
+
+    public UserIdentity(User user, OAuthProvider provider, String providerUserId) {
+        this.user = user;
+        this.provider = provider;
+        this.providerUserId = providerUserId;
+    }
 }
