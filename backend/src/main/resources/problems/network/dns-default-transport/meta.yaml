@@ -1,0 +1,10 @@
+slug: dns-default-transport
+type: MULTIPLE_CHOICE
+category: NETWORK
+difficulty: MEDIUM
+choices:
+  - key: a
+  - key: b
+  - key: c
+    correct: true
+  - key: d

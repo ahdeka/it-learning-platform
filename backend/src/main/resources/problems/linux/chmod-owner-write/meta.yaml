@@ -1,0 +1,10 @@
+slug: chmod-owner-write
+type: MULTIPLE_CHOICE
+category: LINUX
+difficulty: EASY
+choices:
+  - key: a
+    correct: true
+  - key: b
+  - key: c
+  - key: d

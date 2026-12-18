@@ -1,0 +1,7 @@
+slug: java-array-loop-bound
+type: SHORT_ANSWER
+category: PROGRAMMING
+difficulty: EASY
+caseSensitive: true
+answers:
+  - "nums.length"
