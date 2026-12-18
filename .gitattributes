@@ -1,0 +1,13 @@
+# 기본: git이 텍스트 파일을 자동 판별해서 저장소에는 LF로 저장
+* text=auto
+
+# 문제 원본, 설정, SQL: OS와 무관하게 항상 LF (Parser가 줄 단위로 읽는 파일)
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.sql  text eol=lf
+
+# 바이너리
+*.jar binary
+*.png binary
+*.jpg binary
