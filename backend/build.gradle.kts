@@ -30,6 +30,9 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
+	// JSON Parsing
+	implementation("tools.jackson.dataformat:jackson-dataformat-yaml")
+
 	// DB + Flyway
 	runtimeOnly("org.postgresql:postgresql")
 	implementation("org.springframework.boot:spring-boot-starter-flyway")
