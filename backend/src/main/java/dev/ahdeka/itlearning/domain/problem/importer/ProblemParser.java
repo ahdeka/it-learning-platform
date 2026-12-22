@@ -18,10 +18,12 @@ import java.util.Objects;
 @Component
 public class ProblemParser {
 
+    // md 파일의 front matter(title, choices 부분)를 감싸는 구분자
     private static final String FRONT_MATTER_DELIMITER = "---";
+    // 본문과 해설을 나누는 구분자
     private static final String EXPLANATION_DELIMITER = "<!-- explanation -->";
 
-    // 파일에 모르는 필드가 있으면 오류로 처리
+    // 중복 키나 모르는 필드가 있으면 오류로 처리
     private final YAMLMapper yamlMapper = YAMLMapper.builder(
                     YAMLFactory.builder()
                             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
@@ -60,6 +62,7 @@ public class ProblemParser {
 
     // ========== private 메서드 ==========
 
+    // meta.yaml 문자열 -> MetaYaml 객체로 변환
     private MetaYaml parseMeta(String location, String yaml) {
         try {
             return yamlMapper.readValue(normalize(yaml), MetaYaml.class);
@@ -69,8 +72,9 @@ public class ProblemParser {
         }
     }
 
-    // ChoiceYaml(correct 생략 가능) -> Choice(correct 필수)
+    // ChoiceYaml -> Choice로 변환
     private List<ProblemDefinition.Choice> toChoices(String location, List<ChoiceYaml> choices) {
+        // 주관식은 choices가 없으므로 빈 리스트 return
         if (choices == null) {
             return List.of();
         }
@@ -84,6 +88,7 @@ public class ProblemParser {
                 .toList();
     }
 
+    // md 파일 개 당 -> Translation 객체 생성
     private ProblemDefinition.Translation parseTranslation(String location, String markdown) {
         // 1. front matter / 나머지로 자르기
         Split frontMatterSplit = splitFrontMatter(location, normalize(markdown));
@@ -113,6 +118,7 @@ public class ProblemParser {
         );
     }
 
+    // md 파일을 front matter / 나머지 (본문+해설) 로 자름
     private Split splitFrontMatter(String location, String markdown) {
         String opening = FRONT_MATTER_DELIMITER + "\n";
 
@@ -129,7 +135,7 @@ public class ProblemParser {
         return split;
     }
 
-    //
+    // front matter 문자열 -> FrontMatter 객체로 변환
     private FrontMatter parseFrontMatter(String location, String yaml) {
         FrontMatter frontMatter;
 
@@ -174,6 +180,7 @@ public class ProblemParser {
 
     // ========== 중간 record 클래스 ==========
 
+    // 파일 내용을 그대로 받아 내는 클래스
     private record MetaYaml(
             String slug,
             ProblemType type,
