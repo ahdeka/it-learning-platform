@@ -41,7 +41,7 @@ public class ProblemParser {
             translations.put(lang, parseTranslation(location + "/" + lang + ".md", entry.getValue()));
         }
 
-        if (meta.answers() != null && meta.answers().stream().anyMatch(Objects::isNull)) {
+        if (meta.answers() != null && meta.answers().stream().anyMatch(this::isBlank)) {
             throw new ProblemParseException(location, "meta.yaml: answers에 빈 항목이 있습니다");
         }
 
@@ -143,7 +143,7 @@ public class ProblemParser {
             throw new ProblemParseException(location, "front matter에 title이 없습니다");
         }
 
-        if (frontMatter.choices() != null && frontMatter.choices().containsValue(null)) {
+        if (frontMatter.choices() != null && frontMatter.choices().values().stream().anyMatch(this::isBlank)) {
             throw new ProblemParseException(location, "choices에 내용이 빈 항목이 있습니다");
         }
 
@@ -166,6 +166,10 @@ public class ProblemParser {
         }
 
         return text.replace("\r\n", "\n");
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 
     // ========== 중간 record 클래스 ==========
