@@ -61,4 +61,18 @@ public class Problem {
         this.caseSensitive = caseSensitive;
         this.active = true;
     }
+
+    // ========== 비즈니스 메서드 ==========
+
+    public void update(ProblemType type, ProblemCategory category, ProblemDifficulty difficulty, boolean caseSensitive) {
+        this.type = type;
+        this.category = category;
+        this.difficulty = difficulty;
+        this.caseSensitive = caseSensitive;
+        this.active = true;
+    }
+
+    public void deactivate() {
+        this.active = false;
+    }
 }
